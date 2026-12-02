@@ -1,8 +1,7 @@
-import logo from './logo.svg';
+
 import './App.css';
 import {BrowserRouter, Routes, Route} from "react-router-dom";
-import {useEffect, useState} from "react";
-import {fireAuth} from "./firebase";
+
 //import {Top} from "./pages/Top";
 import {Login} from "./pages/Login";
 //import { Search } from "./pages/Search";

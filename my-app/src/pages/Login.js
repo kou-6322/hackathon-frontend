@@ -21,7 +21,7 @@ export function Login() {
               // ...
           })
           .catch((error) => {
-              const errorCode = error.code;
+              //const errorCode = error.code;
               setErrorMessage(error.message);
               // ..
           });
@@ -32,11 +32,11 @@ export function Login() {
       createUserWithEmailAndPassword(auth, email, password)
           .then((userCredential) => {
               // Signed in
-              const user = userCredential.user;
+              //const user = userCredential.user;
               // ...
           })
           .catch((error) => {
-              const errorCode = error.code;
+              //const errorCode = error.code;
               setErrorMessage(error.message);
               // ..
           });
