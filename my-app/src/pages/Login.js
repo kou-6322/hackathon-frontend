@@ -4,21 +4,36 @@
 import {fireAuth} from "../firebase";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword} from "firebase/auth";
 import {useState} from "react";
+import { useNavigate } from "react-router-dom";
 
-export function Login() {
+export function Login () {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [name, setName] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isLogin, setIsLogin] = useState(true);
+  const navigate = useNavigate();
   const auth = fireAuth;
 
   const login_email_password = (e) => {
       e.preventDefault();
       signInWithEmailAndPassword(auth, email, password)
-          .then((userCredential) => {
+          .then( async (userCredential) => {
               // Signed in
               // ...
+            const token = await userCredential.user.getIdToken()
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/users/me`, {
+              method: 'POST',
+              headers: {
+                "Authorization": "Bearer " + token
+              },
+            })
+            if(!res.ok){
+              setErrorMessage("Failed to fetch user data");
+            } else{
+              navigate("/mypage");
+            }
           })
           .catch((error) => {
               //const errorCode = error.code;
@@ -30,16 +45,30 @@ export function Login() {
   const signup_email_password = (e) => {
       e.preventDefault();
       createUserWithEmailAndPassword(auth, email, password)
-          .then((userCredential) => {
+        .then( async (userCredential) => {
               // Signed in
               //const user = userCredential.user;
               // ...
+          const token = await userCredential.user.getIdToken()
+          const res = await fetch(`${process.env.REACT_APP_API_URL}/users/me`, {
+            method: 'POST',
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify({name: name})
           })
-          .catch((error) => {
+          if(!res.ok){
+            setErrorMessage("Failed to fetch user data");
+          } else {
+              navigate("/mypage");
+            }
+        })
+        .catch((error) => {
               //const errorCode = error.code;
               setErrorMessage(error.message);
               // ..
-          });
+        });
   }
 
   if (isLogin){
@@ -57,7 +86,7 @@ export function Login() {
       <button onClick={() => {
         setIsLogin(false)
         setErrorMessage("")
-      }}>アカウント未登録の方はこちら</button>
+      }}>signup</button>
     </>
     );
   } else {
@@ -66,15 +95,17 @@ export function Login() {
         <form onSubmit={signup_email_password}>
           <h3>Sign Up</h3>
           <p>email</p>
-          <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />    
           <p>password</p>
           <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <p>name</p>
+          <input type="text" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} required />
           <button type="submit">Sign Up</button>
         </form>
         <button onClick={() => {
           setIsLogin(true)
           setErrorMessage("")
-        }}>アカウント作成済みの方はこちら</button>   
+        }}>login</button>   
         {errorMessage && <p>{errorMessage}</p>}
       </>
     )
