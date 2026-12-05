@@ -1,16 +1,17 @@
 
 import './App.css';
+import { Header } from "./components/Header";
 import {BrowserRouter, Routes, Route} from "react-router-dom";
 import {useState, useEffect} from "react";
 import {onAuthStateChanged } from "firebase/auth";
 import {fireAuth} from "./firebase";
 
-//import {Top} from "./pages/Top";
+import {Top} from "./pages/Top";
 import {Login} from "./pages/Login";
 //import { Search } from "./pages/Search";
-//import { ItemDetail } from "./pages/ItemDetail";
-//import { ItemNew } from "./pages/ItemNew";
-//import { Purchase } from "./pages/Purchase";
+import { ItemDetail } from "./pages/ItemDetail";
+import { ItemNew } from "./pages/ItemNew";
+import { Purchase } from "./pages/Purchase";
 //import { PurchaseDone } from "./pages/PurchaseDone";
 import { MyPage } from "./pages/MyPage";
 ////import { Wishes } from "./pages/Wishes";
@@ -32,11 +33,14 @@ function App() {
 
   return (
     <BrowserRouter>
+      <Header user={user} />
       <Routes>
-        
+        <Route path="/" element={<Top />} />
         <Route path="/login" element={<Login />} />
         <Route path="/mypage" element={<RequireLogin user={user} Loading={Loading}><MyPage /></RequireLogin>} /> 
-
+        <Route path="/items/new" element={<RequireLogin user={user} Loading={Loading}><ItemNew /></RequireLogin>} /> 
+        <Route path="/items/:id" element={<ItemDetail />} />
+        <Route path="/purchase/items/:id" element={<RequireLogin user={user} Loading={Loading}><Purchase /></RequireLogin>} />
       </Routes>
     </BrowserRouter>
   );

@@ -1,13 +1,266 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+* {
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: #222;
+  background: #fafafa;
+}
+
+/* ページ全体の幅 */
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.page-narrow {
+  max-width: 420px;
+}
+
+.page-wide {
+  max-width: 1080px;
+}
+
+.page h1 {
+  font-size: 22px;
+  margin: 0 0 20px;
+}
+
+.page h2 {
+  font-size: 16px;
+  margin: 28px 0 10px;
+}
+
+.error {
+  color: #c0392b;
+  font-size: 14px;
+}
+
+/* フォーム */
+.form {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.form p {
+  margin: 16px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+}
+
+.form p:first-of-type {
+  margin-top: 0;
+}
+
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"],
+.form input[type="number"],
+.form textarea,
+.form select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form input:focus,
+.form textarea:focus,
+.form select:focus {
+  outline: none;
+  border-color: #e8453c;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.radio-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+/* ボタン */
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #e8453c;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #d23a31;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #222;
+  border: 1px solid #ccc;
+}
+
+.btn-secondary:hover {
+  background: #f5f5f5;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.text-link {
+  display: block;
+  margin: 16px auto 0;
+  background: none;
+  border: none;
+  color: #0066cc;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* 商品の詳細 */
+.detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .detail {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+.detail-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f2f2f2;
+}
+
+.detail-name {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.detail-price {
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.detail-description {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.detail-table {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  margin: 0;
+  border-top: 1px solid #eee;
+}
+
+.detail-table dt,
+.detail-table dd {
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.detail-table dt {
+  color: #777;
+}
+
+.sold-badge {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: #555;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 999px;
+}
+
+/* 購入の確認 */
+.purchase-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.purchase-image {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #f2f2f2;
+}
+
+.purchase-name {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.purchase-price {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* 購入完了 */
+.done {
+  text-align: center;
+}
+
+.done .btn {
+  margin: 8px;
+}
+
+/* マイページ */
+.mypage-section + .mypage-section {
+  margin-top: 40px;
+}
+
+.empty {
+  color: #777;
+  font-size: 14px;
 }
