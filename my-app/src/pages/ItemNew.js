@@ -10,10 +10,45 @@ export const ItemNew = () => {
   const [imageurl, setImageurl] = useState("");
   const [condition, setCondition] = useState("new");
   const [errorMessage, setErrorMessage] = useState("");
+  const [error_ex, setError_ex] = useState("")
   const navigate = useNavigate();
   const auth = fireAuth;
+  const [low, setLow] = useState(null);
+  const [high, setHigh] = useState(null);
+
+  const expect = async (event) => {
+      const user = fireAuth.currentUser;
+      try{
+        const res = await fetch(
+        `${process.env.REACT_APP_API_URL}/items/predict-price`,
+        {method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${await user.getIdToken()}`,
+        },
+        body: JSON.stringify({
+          name: name,
+          category_id: Number(category),
+          condition: condition,
+        }),
+        });
+        if(!res.ok){
+          setError_ex("価格予想に失敗しました");
+          return;
+        }
+        const p = await res.json();
+        setLow(p.low_jpy);
+        setHigh(p.high_jpy);
+        setError_ex("");
+      } catch(error){
+        setError_ex("価格予想に失敗しました");
+        return;
+      }
+      
+    }
 
   const submitItem = async (e) => {
+
     e.preventDefault();
     const user = auth.currentUser;
     try {
@@ -55,6 +90,9 @@ export const ItemNew = () => {
       <label><input type="radio" name="condition" value="good" onChange={(e) => setCondition(e.target.value)} checked={condition === "good"} /> Good</label>
       <label><input type="radio" name="condition" value="fair" onChange={(e) => setCondition(e.target.value)} checked={condition === "fair"} /> Fair</label>
       <label><input type="radio" name="condition" value="poor" onChange={(e) => setCondition(e.target.value)} checked={condition === "poor"} /> Poor</label>
+      <button  onClick = {expect}  type="button">価格の予測値を見る</button>
+      {low && (<div>価格目安：{(low)}から{(high)}￥</div>)}
+      {error_ex}
       <button type="submit">submit</button>
       {errorMessage && <p>{errorMessage}</p>}
     </form>

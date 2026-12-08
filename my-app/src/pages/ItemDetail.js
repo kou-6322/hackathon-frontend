@@ -1,5 +1,7 @@
-import { useParams, useNavigate } from "react-router-dom";
+
 import { useState, useEffect } from "react";
+import { Link, useParams, useNavigate } from "react-router-dom";
+import "./Top.css";
 
 const CONDITION_LABELS = {
   new: "新品、未使用",
@@ -14,6 +16,7 @@ export const ItemDetail = () => {
   const navigate = useNavigate();
   const [errorMessage, setError] = useState("");
   const [item, setItem] = useState(null);
+  const [similar, setSimilar] = useState(null);
 
   useEffect(() => {
     const fetchItemDetail = async () => {
@@ -27,12 +30,27 @@ export const ItemDetail = () => {
         setError("商品の詳細取得に失敗しました");
       }
     };
+
+    const fetchSimilar = async () => {
+      try{
+        const res = await fetch(`${process.env.REACT_APP_API_URL}/items/${id}/similar`);
+        if (!res.ok) {
+          throw new Error("Failed to fetch item detail");
+        }
+        setSimilar(await res.json());
+      } catch (error) {
+        console.log("similarに失敗");
+      }
+    }
+
     fetchItemDetail();
+    fetchSimilar();
   }, [id]);
 
-  return (
+    return (
     <div className="page page-wide">
       {errorMessage && <p className="error">{errorMessage}</p>}
+
       {item && (
         <div className="detail">
           <img src={item.image_url} alt={item.name} className="detail-image" />
@@ -60,6 +78,25 @@ export const ItemDetail = () => {
             </dl>
           </div>
         </div>
+      )}
+
+      {similar && similar.length > 0 && (
+        <section className="similar-section">
+          <h2>似ている商品</h2>
+          <div className="item-grid">
+            {similar.map((s) => (
+              <Link to={`/items/${s.id}`} key={s.id} className="item-card-link">
+                <div className="item-card">
+                  <img src={s.image_url} alt={s.name} className="item-card-image" />
+                  <div className="item-card-body">
+                    <p className="item-card-name">{s.name}</p>
+                    <p className="item-card-price">¥{s.price.toLocaleString()}</p>
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

@@ -264,3 +264,14 @@ body {
   color: #777;
   font-size: 14px;
 }
+
+.similar-section {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.similar-section h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+}
