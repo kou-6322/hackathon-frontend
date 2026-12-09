@@ -282,3 +282,8 @@ body {
   font-size: 18px;
   margin: 0 0 16px;
 }
+
+.form .error {
+  color: #c0392b;
+  font-weight: 400;
+}

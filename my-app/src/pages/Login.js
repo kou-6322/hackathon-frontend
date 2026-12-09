@@ -1,6 +1,5 @@
 
-
-// import './Login.css';
+import './Login.css';
 import {fireAuth} from "../firebase";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword} from "firebase/auth";
 import {useState} from "react";
@@ -71,44 +70,42 @@ export function Login () {
         });
   }
 
-  if (isLogin){
+    if (isLogin) {
     return (
-    <>
-      <form onSubmit={login_email_password}>
-        <h3>Login</h3>
-        <p>email</p>
-        <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <p>password</p>
-        <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-        <button type="submit">Login</button>
-        {errorMessage && <p>{errorMessage}</p>}
-      </form>
-      <button onClick={() => {
-        setIsLogin(false)
-        setErrorMessage("")
-      }}>signup</button>
-    </>
+      <div className="page page-narrow login-page">
+        <h1 className="login-title">ログイン</h1>
+        <form className="form" onSubmit={login_email_password}>
+          <p>メールアドレス</p>
+          <input type="email" placeholder="example@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <p>パスワード</p>
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <button type="submit" className="btn btn-primary btn-block">ログイン</button>
+          {errorMessage && <p className="error">{errorMessage}</p>}
+        </form>
+        <button type="button" className="text-link" onClick={() => { setIsLogin(false); setErrorMessage(""); }}>
+          アカウントをお持ちでない方はこちら（新規登録）
+        </button>
+      </div>
     );
   } else {
     return (
-      <>
-        <form onSubmit={signup_email_password}>
-          <h3>Sign Up</h3>
-          <p>email</p>
-          <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />    
-          <p>password</p>
-          <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-          <p>name</p>
-          <input type="text" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} required />
-          <button type="submit">Sign Up</button>
+      <div className="page page-narrow login-page">
+        <h1 className="login-title">新規登録</h1>
+        <form className="form" onSubmit={signup_email_password}>
+          <p>ニックネーム</p>
+          <input type="text" value={name} onChange={(e) => setName(e.target.value)} required />
+          <p>メールアドレス</p>
+          <input type="email" placeholder="example@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <p>パスワード（6文字以上）</p>
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <button type="submit" className="btn btn-primary btn-block">登録する</button>
+          {errorMessage && <p className="error">{errorMessage}</p>}
         </form>
-        <button onClick={() => {
-          setIsLogin(true)
-          setErrorMessage("")
-        }}>login</button>   
-        {errorMessage && <p>{errorMessage}</p>}
-      </>
-    )
+        <button type="button" className="text-link" onClick={() => { setIsLogin(true); setErrorMessage(""); }}>
+          すでにアカウントをお持ちの方はこちら（ログイン）
+        </button>
+      </div>
+    );
   }
   
 }
