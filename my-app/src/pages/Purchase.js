@@ -40,7 +40,7 @@ export const Purchase = () => {
       if (!res.ok) {
         throw new Error("Failed to purchase item");
       }
-      navigate(`/items/${id}/done`);
+      navigate(`/mypage`);
     } catch (error) {
       setError("商品の購入に失敗しました");
     }

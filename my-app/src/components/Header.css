@@ -19,7 +19,7 @@
 .header-logo {
   font-size: 20px;
   font-weight: 700;
-  color: #222;
+  color: var(--primary);
   text-decoration: none;
 }
 
@@ -36,11 +36,12 @@
 }
 
 .header-link:hover {
+  color: var(--primary);
   text-decoration: underline;
 }
 
 .header-button {
-  background: #e8453c;
+  background: var(--primary);
   color: #fff;
   font-size: 14px;
   font-weight: 700;
@@ -50,5 +51,5 @@
 }
 
 .header-button:hover {
-  background: #d23a31;
+  background: var(--primary-hover);
 }

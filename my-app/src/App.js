@@ -6,6 +6,7 @@ import {useState, useEffect} from "react";
 import {onAuthStateChanged } from "firebase/auth";
 import {fireAuth} from "./firebase";
 
+
 import {Top} from "./pages/Top";
 import {Login} from "./pages/Login";
 //import { Search } from "./pages/Search";
@@ -35,6 +36,10 @@ function App() {
     <BrowserRouter>
       <Header user={user} />
       <Routes>
+
+
+
+
         <Route path="/" element={<Top />} />
         <Route path="/login" element={<Login />} />
         <Route path="/mypage" element={<RequireLogin user={user} Loading={Loading}><MyPage /></RequireLogin>} /> 

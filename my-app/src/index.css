@@ -1,3 +1,10 @@
+:root {
+  --primary: #1e66f5;        /* メインの青：ボタン・リンク・強調 */
+  --primary-hover: #1652c7;  /* ホバー時の少し濃い青 */
+  --primary-light: #eaf1ff;  /* 薄い青：背景・選択中 */
+  --primary-border: #b9cffb; /* 薄い青の枠線 */
+}
+
 * {
   box-sizing: border-box;
 }
@@ -82,7 +89,7 @@ body {
 .form textarea:focus,
 .form select:focus {
   outline: none;
-  border-color: #e8453c;
+  border-color: var(--primary);
 }
 
 .radio-group {
@@ -113,12 +120,12 @@ body {
 }
 
 .btn-primary {
-  background: #e8453c;
+  background: var(--primary);
   color: #fff;
 }
 
 .btn-primary:hover {
-  background: #d23a31;
+  background: var(--primary-hover);
 }
 
 .btn-secondary {

@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import "./Top.css";
+import cat_parent from "../data/category_parents.json"
+import cat_ja from "../data/categories_ja.json"
 
 const CONDITION_LABELS = {
   new: "新品、未使用",
@@ -47,7 +49,8 @@ export const ItemDetail = () => {
     fetchSimilar();
   }, [id]);
 
-    return (
+
+  return (
     <div className="page page-wide">
       {errorMessage && <p className="error">{errorMessage}</p>}
 
@@ -72,7 +75,7 @@ export const ItemDetail = () => {
             <h2>商品の情報</h2>
             <dl className="detail-table">
               <dt>カテゴリ</dt>
-              <dd>{item.category_id}</dd>
+              <dd>{item && `${cat_ja[cat_parent[cat_parent[item.category_id]]]} | ${cat_ja[cat_parent[item.category_id]]} | ${cat_ja[item.category_id]}`}</dd>
               <dt>商品の状態</dt>
               <dd>{CONDITION_LABELS[item.condition]}</dd>
             </dl>
@@ -82,7 +85,7 @@ export const ItemDetail = () => {
 
       {similar && similar.length > 0 && (
         <section className="similar-section">
-          <h2>似ている商品</h2>
+          <h2>この商品を見た方へおすすめ</h2>
           <div className="item-grid">
             {similar.map((s) => (
               <Link to={`/items/${s.id}`} key={s.id} className="item-card-link">
