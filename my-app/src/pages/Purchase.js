@@ -6,6 +6,7 @@ export const Purchase = () => {
   const { id } = useParams();
   const [errorMessage, setError] = useState("");
   const [item, setItem] = useState(null);
+  const [submitting, setSubmitting] = useState(false); // 連打防止
 
   const navigate = useNavigate();
 
@@ -30,6 +31,9 @@ export const Purchase = () => {
   const buy = async (e) => {
     e.preventDefault();
     const user = fireAuth.currentUser;
+    if (submitting) return;
+    setSubmitting(true);
+    setError("");
     try{
       const res = await fetch(`${process.env.REACT_APP_API_URL}/items/${id}/purchase`, {
         method: "POST",
@@ -37,12 +41,25 @@ export const Purchase = () => {
           Authorization: `Bearer ${await user.getIdToken()}`
         }
       });
+      // 失敗の理由がわかるように、ステータスごとにメッセージを変える
+      if (res.status === 400) {
+        setError("自分が出品した商品は購入できません");
+        setSubmitting(false);
+        return;
+      }
+      if (res.status === 409) {
+        setError("この商品はすでに売り切れました");
+        setItem({ ...item, status: "sold" });
+        setSubmitting(false);
+        return;
+      }
       if (!res.ok) {
         throw new Error("Failed to purchase item");
       }
       navigate(`/mypage`);
     } catch (error) {
       setError("商品の購入に失敗しました");
+      setSubmitting(false);
     }
   }
 
@@ -60,7 +77,9 @@ export const Purchase = () => {
             </div>
           </div>
           {item.status === "on_sale" && (
-            <button className="btn btn-primary btn-block" onClick={buy}>購入する</button>
+            <button className="btn btn-primary btn-block" onClick={buy} disabled={submitting}>
+              {submitting ? "購入しています…" : "購入する"}
+            </button>
           )}
           {item.status === "sold" && <p className="sold-badge" style={{ marginTop: 24 }}>この商品は売り切れです</p>}
           {item.status === "deleted" && <p className="sold-badge" style={{ marginTop: 24 }}>この商品は削除されました</p>}

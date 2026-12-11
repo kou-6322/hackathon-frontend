@@ -1,0 +1,72 @@
+.notice-lead {
+  margin: -8px 0 20px;
+  font-size: 14px;
+  color: #777;
+}
+
+.notice-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notice-card {
+  display: block;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.notice-card:hover {
+  border-color: var(--primary-border);
+}
+
+/* 未読は薄い青の背景にする */
+.notice-unread {
+  background: var(--primary-light);
+  border-color: var(--primary-border);
+}
+
+.notice-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.notice-badge {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.notice-item {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notice-date {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #777;
+}
+
+.notice-reason {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+}

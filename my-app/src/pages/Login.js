@@ -1,7 +1,7 @@
 
 import './Login.css';
 import {fireAuth} from "../firebase";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword} from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification} from "firebase/auth";
 import {useState} from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -48,6 +48,8 @@ export function Login () {
               // Signed in
               //const user = userCredential.user;
               // ...
+          // 確認メールを送る。確認が済んだアドレスにだけ、ほしいものの通知メールが届く
+          sendEmailVerification(userCredential.user).catch((err) => console.error("確認メールの送信に失敗:", err));
           const token = await userCredential.user.getIdToken()
           const res = await fetch(`${process.env.REACT_APP_API_URL}/users/me`, {
             method: 'POST',

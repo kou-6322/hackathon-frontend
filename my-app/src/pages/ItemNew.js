@@ -20,6 +20,7 @@ export const ItemNew = () => {
   const auth = fireAuth;
   const [low, setLow] = useState(null);
   const [high, setHigh] = useState(null);
+  const [submitting, setSubmitting] = useState(false); // 連打で二重に出品されないようにする
 
   const [level, setLevel] = useState(0);
   const [path, setPath] = useState([]);
@@ -31,16 +32,25 @@ export const ItemNew = () => {
       setPath([parent]);
       setLevel(1);
     } else if (level === 1) {
-      setCats(cat_struct[path[0]][parent]);
+      const children = cat_struct[path[0]][parent];
       setPath([...path, parent]);
       setLevel(2);
-    } else {
+      if (children.length === 1) {
+        setCategory(children[0]);   // 1つしかないなら、それで決定
+      } else {
+        setCats(children);
+      }
+    }  else {
       setCategory(parent);
     }
   };
 
   const expect = async () => {
     const user = fireAuth.currentUser;
+    if (!name.trim()) {
+      setError_ex("商品名を入力してください");
+      return;
+    }
     try {
       const res = await fetch(`${process.env.REACT_APP_API_URL}/items/predict-price`, {
         method: "POST",
@@ -70,6 +80,17 @@ export const ItemNew = () => {
   const submitItem = async (e) => {
     e.preventDefault();
     const user = auth.currentUser;
+    if (submitting) return;
+    setErrorMessage(""); // 前のエラーを消す
+    if (!category) {
+      setErrorMessage("カテゴリを選んでください");
+      return;
+    }
+    if (!(price > 0)) {
+      setErrorMessage("価格は1円以上にしてください");
+      return;
+    }
+    setSubmitting(true);
     try {
       const res = await fetch(`${process.env.REACT_APP_API_URL}/items`, {
         method: "POST",
@@ -87,12 +108,15 @@ export const ItemNew = () => {
         }),
       });
       if (!res.ok) {
-        setErrorMessage("出品に失敗しました");
+        // setErrorMessage("出品に失敗しました");
+        setErrorMessage(res.status === 422 ? "入力内容を確認してください（画像の URL は http で始まるもの）" : "出品に失敗しました");
+        setSubmitting(false);
       } else {
         navigate("/mypage");
       }
     } catch (error) {
       setErrorMessage("出品に失敗しました");
+      setSubmitting(false);
     }
   };
 
@@ -101,10 +125,10 @@ export const ItemNew = () => {
       <h1>出品する</h1>
       <form className="form" onSubmit={submitItem}>
         <p>商品名</p>
-        <input type="text" onChange={(e) => setName(e.target.value)} value={name} />
+        <input type="text" onChange={(e) => setName(e.target.value)} value={name} required maxLength={255} />
 
         <p>商品の説明</p>
-        <textarea onChange={(e) => setDescription(e.target.value)} value={description} />
+        <textarea onChange={(e) => setDescription(e.target.value)} value={description} required />
 
         <p>カテゴリ</p>
           <div className="cat-picker">
@@ -137,7 +161,7 @@ export const ItemNew = () => {
     </div>
 
         <p>画像の URL</p>
-        <input type="text" onChange={(e) => setImageurl(e.target.value)} value={imageurl} />
+        <input type="url" onChange={(e) => setImageurl(e.target.value)} value={imageurl} required placeholder="https://..." />
 
         <p>商品の状態</p>
         <div className="radio-group">
@@ -149,18 +173,21 @@ export const ItemNew = () => {
         </div>
 
         <p>価格（円）</p>
-        <input type="number" onChange={(e) => setPrice(Number(e.target.value))} value={price} />
+        <input type="number" min={1} onChange={(e) => setPrice(Number(e.target.value))} value={price} required />
         <button type="button" className="btn btn-secondary" style={{ marginTop: 12 }} onClick={expect}>
           AI で価格の目安を見る
         </button>
-        {low && (
+        {/* {low && ( だと 0 円のとき画面に「0」と出てしまう */}
+        {low != null && (
           <p style={{ fontWeight: 700 }}>
             価格の目安：¥{low.toLocaleString()} 〜 ¥{high.toLocaleString()}
           </p>
         )}
         {error_ex && <p className="error">{error_ex}</p>}
 
-        <button type="submit" className="btn btn-primary btn-block">出品する</button>
+        <button type="submit" className="btn btn-primary btn-block" disabled={submitting}>
+          {submitting ? "出品しています…" : "出品する"}
+        </button>
         {errorMessage && <p className="error">{errorMessage}</p>}
       </form>
     </div>

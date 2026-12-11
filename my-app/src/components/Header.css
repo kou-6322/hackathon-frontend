@@ -53,3 +53,40 @@
 .header-button:hover {
   background: var(--primary-hover);
 }
+
+.header-search {
+  flex: 1;
+  display: flex;
+  margin: 0 24px;
+  max-width: 560px;
+}
+
+.header-search input {
+  flex: 1;
+  padding: 8px 14px;
+  border: 1px solid #ccc;
+  border-right: none;
+  border-radius: 999px 0 0 999px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.header-search input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.header-search button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 0 999px 999px 0;
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.header-search button:hover {
+  background: var(--primary-hover);
+}
