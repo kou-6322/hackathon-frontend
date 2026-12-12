@@ -44,11 +44,15 @@ export const Wishes = () => {
     setErrorMessage("");
     setSubmitting(true);
     try {
+      // メール認証の直後でも「認証済み」が反映されるように、ユーザー情報とトークンを取り直す
+      await user.reload();
+      const token = await user.getIdToken(true);
       const res = await fetch(`${process.env.REACT_APP_API_URL}/items/wishes`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${await user.getIdToken()}`,
+          // Authorization: `Bearer ${await user.getIdToken()}`,
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify({
           description: description,
